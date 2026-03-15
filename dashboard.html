@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Dashboard</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1" style="opacity:0.06"></div>
+  <div class="bg-orb bg-orb-2" style="opacity:0.06"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark" style="width:30px;height:30px;font-size:14px;border-radius:8px">M</div>
+      <span class="brand-name" style="font-size:18px">MyApp</span>
+    </a>
+    <div class="topbar-right">
+      <div class="topbar-user">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="topbar-name">Loading...</div>
+          <div class="user-email" id="topbar-email">...</div>
+        </div>
+      </div>
+      <a href="logout.html" class="logout-btn">Sign out</a>
+    </div>
+  </div>
+</header>
+
+<!-- BODY -->
+<main class="dash-main">
+  <div class="dash-container">
+
+    <!-- WELCOME -->
+    <div class="welcome fade-up">
+      <div class="welcome-text">
+        <h1 class="welcome-title font-display">
+          Hey, <span class="welcome-name" id="welcome-name">there</span> 👋
+        </h1>
+        <p class="welcome-sub">Here's what's happening with your account today.</p>
+      </div>
+      <div class="welcome-date" id="welcome-date"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card fade-up fade-up-1">
+        <div class="stat-top">
+          <span class="stat-label">Days Active</span>
+          <span class="stat-icon">📅</span>
+        </div>
+        <div class="stat-value font-display" id="stat-days">—</div>
+        <div class="stat-foot">Since you joined</div>
+      </div>
+      <div class="stat-card fade-up fade-up-2">
+        <div class="stat-top">
+          <span class="stat-label">Tasks Done</span>
+          <span class="stat-icon">✅</span>
+        </div>
+        <div class="stat-value font-display">12</div>
+        <div class="stat-foot">This month</div>
+      </div>
+      <div class="stat-card fade-up fade-up-3">
+        <div class="stat-top">
+          <span class="stat-label">Messages</span>
+          <span class="stat-icon">💬</span>
+        </div>
+        <div class="stat-value font-display">3</div>
+        <div class="stat-foot">Unread</div>
+      </div>
+      <div class="stat-card fade-up fade-up-4">
+        <div class="stat-top">
+          <span class="stat-label">Uptime</span>
+          <span class="stat-icon">⚡</span>
+        </div>
+        <div class="stat-value font-display">99%</div>
+        <div class="stat-foot">Last 30 days</div>
+      </div>
+    </div>
+
+    <!-- TWO COL -->
+    <div class="dash-grid">
+
+      <!-- ACTIVITY -->
+      <div class="dash-card fade-up fade-up-2">
+        <div class="card-header">
+          <h2 class="card-title font-display">Recent Activity</h2>
+          <span class="card-badge">Live</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-dot dot-green"></div>
+            <div class="activity-body">
+              <div class="activity-text">Account created successfully</div>
+              <div class="activity-time">Just now</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot dot-yellow"></div>
+            <div class="activity-body">
+              <div class="activity-text">Email verification sent</div>
+              <div class="activity-time">1 min ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot dot-purple"></div>
+            <div class="activity-body">
+              <div class="activity-text">Profile setup complete</div>
+              <div class="activity-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot dot-green"></div>
+            <div class="activity-body">
+              <div class="activity-text">Dashboard loaded</div>
+              <div class="activity-time">Now</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot dot-yellow"></div>
+            <div class="activity-body">
+              <div class="activity-text">Session started</div>
+              <div class="activity-time">Now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="dash-card fade-up fade-up-3">
+        <div class="card-header">
+          <h2 class="card-title font-display">Your Profile</h2>
+        </div>
+        <div class="profile-block">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div class="profile-online"></div>
+          </div>
+          <div class="profile-details">
+            <div class="profile-name" id="profile-name">Loading...</div>
+            <div class="profile-email" id="profile-email">...</div>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-row">
+            <span class="meta-key">Provider</span>
+            <span class="meta-val" id="meta-provider">email</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Joined</span>
+            <span class="meta-val" id="meta-joined">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Status</span>
+            <span class="meta-val" style="color:var(--success)">● Active</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Plan</span>
+            <span class="meta-val plan-badge">Free</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script>
+  sbClient.auth.getSession().then(function(res) {
+    if (!res.data || !res.data.session) {
+      window.location.href = 'login.html';
+      return;
+    }
+    loadDashboard(res.data.session.user);
+  });
+
+  function loadDashboard(user) {
+    var name = getUserName(user);
+    var initial = name[0].toUpperCase();
+
+    document.getElementById('topbar-name').textContent = name;
+    document.getElementById('topbar-email').textContent = user.email;
+    document.getElementById('user-avatar').textContent = initial;
+    document.getElementById('welcome-name').textContent = name.split(' ')[0];
+    document.getElementById('profile-avatar').textContent = initial;
+    document.getElementById('profile-name').textContent = name;
+    document.getElementById('profile-email').textContent = user.email;
+
+    var provider = (user.app_metadata && user.app_metadata.provider) ? user.app_metadata.provider : 'email';
+    document.getElementById('meta-provider').textContent = provider;
+
+    if (user.created_at) {
+      var d = new Date(user.created_at);
+      document.getElementById('meta-joined').textContent = d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+      var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+      document.getElementById('stat-days').textContent = days;
+    }
+
+    var now = new Date();
+    document.getElementById('welcome-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  }
+</script>
+</body>
+</html>

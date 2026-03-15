@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Sign In</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="login.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+</div>
+
+<div class="auth-layout">
+
+  <div class="auth-panel fade-up">
+
+    <div class="auth-header">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">M</div>
+        <span class="brand-name">MyApp</span>
+      </a>
+    </div>
+
+    <h1 class="auth-title font-display">Welcome back.</h1>
+    <p class="auth-sub">Sign in to continue to your dashboard.</p>
+
+    <div class="alert" id="login-err"></div>
+    <div class="alert" id="login-ok"></div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email address</label>
+      <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+
+    <div class="form-group">
+      <div class="label-row">
+        <label class="form-label" for="password">Password</label>
+        <a href="forgot.html" class="forgot-link">Forgot?</a>
+      </div>
+      <input class="form-input" type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn btn-primary" id="login-btn" onclick="doLogin()">Sign in</button>
+
+    <p class="switch-link">Don't have an account? <a href="signup.html">Sign up</a></p>
+
+  </div>
+
+  <div class="auth-visual">
+    <div class="visual-content">
+      <div class="visual-quote font-display">"The simplest tools are the most powerful."</div>
+      <div class="visual-dots">
+        <span class="dot dot-active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+<script>
+  // Already logged in? Go to dashboard
+  sbClient.auth.getSession().then(function(res) {
+    if (res.data && res.data.session) window.location.href = 'dashboard.html';
+  });
+
+  function doLogin() {
+    var email = document.getElementById('email').value.trim();
+    var pass = document.getElementById('password').value;
+    clearAlert('login-err');
+    clearAlert('login-ok');
+    if (!email || !pass) { showAlert('login-err', 'Please fill in all fields.'); return; }
+    setLoading('login-btn', true);
+    sbClient.auth.signInWithPassword({ email: email, password: pass }).then(function(res) {
+      setLoading('login-btn', false, 'Sign in');
+      if (res.error) { showAlert('login-err', res.error.message); return; }
+      window.location.href = 'dashboard.html';
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>

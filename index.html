@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Home</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="index.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">M</div>
+        <span class="brand-name">MyApp</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="login.html" class="nav-btn-outline">Sign in</a>
+        <a href="signup.html" class="nav-btn-primary">Get started</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="hero fade-up">
+      <div class="hero-badge">✦ Now live — free to use</div>
+      <h1 class="hero-title">
+        The app that<br/>
+        <span class="hero-highlight">works for you.</span>
+      </h1>
+      <p class="hero-sub">
+        A clean, fast, personal dashboard. Sign up in seconds,<br/>
+        no credit card required.
+      </p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary hero-cta">Create free account →</a>
+        <a href="login.html" class="hero-link">Already have one? Sign in</a>
+      </div>
+    </div>
+
+    <div class="features fade-up fade-up-2">
+      <div class="feature-card fade-up fade-up-2">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Blazing Fast</h3>
+        <p class="feature-text">Pure HTML, no frameworks. Loads instantly on any device, even on slow connections.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-3">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Secure Auth</h3>
+        <p class="feature-text">Powered by Supabase. Your data is encrypted and protected at every layer.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-4">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">Mobile First</h3>
+        <p class="feature-text">Designed for your phone. Works perfectly on any screen size, anywhere.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="brand" style="justify-content:center; margin-bottom:12px">
+      <div class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:7px">M</div>
+      <span class="brand-name" style="font-size:16px">MyApp</span>
+    </div>
+    <p class="footer-text">Built with Supabase · Personal Project</p>
+  </div>
+</footer>
+
+<script src="auth.js"></script>
+<script>
+  // If already logged in, redirect to dashboard
+  sbClient.auth.getSession().then(function(res) {
+    if (res.data && res.data.session) {
+      window.location.href = 'dashboard.html';
+    }
+  });
+</script>
+</body>
+</html>

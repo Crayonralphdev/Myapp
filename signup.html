@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Sign Up</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="signup.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+</div>
+
+<div class="auth-layout">
+
+  <div class="auth-visual">
+    <div class="visual-content">
+      <div class="visual-steps">
+        <div class="step step-done">
+          <div class="step-num">✓</div>
+          <div class="step-info">
+            <div class="step-title">Create account</div>
+            <div class="step-desc">Takes 30 seconds</div>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step step-active">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <div class="step-title">Confirm email</div>
+            <div class="step-desc">Check your inbox</div>
+          </div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <div class="step-title">Go to dashboard</div>
+            <div class="step-desc">You're all set</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel fade-up">
+
+    <div class="auth-header">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">M</div>
+        <span class="brand-name">MyApp</span>
+      </a>
+    </div>
+
+    <h1 class="auth-title font-display">Create account.</h1>
+    <p class="auth-sub">Join today — free forever, no card needed.</p>
+
+    <div class="alert" id="signup-err"></div>
+    <div class="alert" id="signup-ok"></div>
+
+    <div class="form-group">
+      <label class="form-label" for="name">Full name</label>
+      <input class="form-input" type="text" id="name" placeholder="Jane Smith" autocomplete="name"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email address</label>
+      <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <input class="form-input" type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password"/>
+      <div class="password-hint" id="pw-hint">At least 6 characters</div>
+    </div>
+
+    <button class="btn btn-primary" id="signup-btn" onclick="doSignup()">Create account</button>
+
+    <p class="switch-link">Already have an account? <a href="login.html">Sign in</a></p>
+
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+<script>
+  sbClient.auth.getSession().then(function(res) {
+    if (res.data && res.data.session) window.location.href = 'dashboard.html';
+  });
+
+  var pwInput = document.getElementById('password');
+  var pwHint = document.getElementById('pw-hint');
+  pwInput.addEventListener('input', function() {
+    var len = pwInput.value.length;
+    if (len === 0) { pwHint.textContent = 'At least 6 characters'; pwHint.className = 'password-hint'; }
+    else if (len < 6) { pwHint.textContent = len + ' / 6 characters'; pwHint.className = 'password-hint hint-weak'; }
+    else { pwHint.textContent = 'Looks good!'; pwHint.className = 'password-hint hint-ok'; }
+  });
+
+  function doSignup() {
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var pass = document.getElementById('password').value;
+    clearAlert('signup-err');
+    clearAlert('signup-ok');
+    if (!name || !email || !pass) { showAlert('signup-err', 'Please fill in all fields.'); return; }
+    if (pass.length < 6) { showAlert('signup-err', 'Password must be at least 6 characters.'); return; }
+    setLoading('signup-btn', true);
+    sbClient.auth.signUp({ email: email, password: pass, options: { data: { full_name: name } } }).then(function(res) {
+      setLoading('signup-btn', false, 'Create account');
+      if (res.error) { showAlert('signup-err', res.error.message); return; }
+      if (res.data.user && res.data.session) {
+        window.location.href = 'dashboard.html';
+      } else {
+        showAlert('signup-ok', '🎉 Account created! Check your email to confirm your address, then sign in.', 'success');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSignup();
+  });
+</script>
+</body>
+</html>

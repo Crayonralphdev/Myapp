@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Signing out...</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="logout.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+</div>
+
+<div class="logout-layout">
+  <div class="logout-card fade-up">
+
+    <a href="index.html" class="brand" style="margin-bottom:36px">
+      <div class="brand-mark">M</div>
+      <span class="brand-name">MyApp</span>
+    </a>
+
+    <div class="logout-icon" id="logout-icon">
+      <div class="spinner-ring"></div>
+    </div>
+
+    <h1 class="logout-title font-display" id="logout-title">Signing you out...</h1>
+    <p class="logout-sub" id="logout-sub">Just a moment, clearing your session.</p>
+
+    <div class="logout-actions" id="logout-actions" style="display:none">
+      <a href="login.html" class="btn btn-primary">Sign in again</a>
+      <a href="index.html" class="btn btn-outline">Go to home</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  sbClient.auth.signOut().then(function() {
+    var icon = document.getElementById('logout-icon');
+    var title = document.getElementById('logout-title');
+    var sub = document.getElementById('logout-sub');
+    var actions = document.getElementById('logout-actions');
+
+    icon.innerHTML = '<div class="done-circle">✓</div>';
+    title.textContent = 'Signed out.';
+    sub.textContent = 'You have been signed out successfully. See you next time!';
+    actions.style.display = 'flex';
+
+    setTimeout(function() {
+      window.location.href = 'login.html';
+    }, 3000);
+  });
+</script>
+</body>
+</html>

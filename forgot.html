@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyApp — Reset Password</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="forgot.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+</div>
+
+<div class="forgot-layout">
+
+  <div class="forgot-card fade-up">
+
+    <a href="index.html" class="brand" style="margin-bottom:40px">
+      <div class="brand-mark">M</div>
+      <span class="brand-name">MyApp</span>
+    </a>
+
+    <div class="icon-wrap">
+      <div class="icon-circle">🔑</div>
+    </div>
+
+    <h1 class="auth-title font-display">Forgot password?</h1>
+    <p class="auth-sub">No worries. Enter your email and we'll send you a reset link right away.</p>
+
+    <div class="alert" id="forgot-err"></div>
+    <div class="alert" id="forgot-ok"></div>
+
+    <div id="form-section">
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+      </div>
+      <button class="btn btn-primary" id="forgot-btn" onclick="doForgot()">Send reset link</button>
+    </div>
+
+    <a href="login.html" class="back-link">← Back to sign in</a>
+
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+<script>
+  function doForgot() {
+    var email = document.getElementById('email').value.trim();
+    clearAlert('forgot-err');
+    clearAlert('forgot-ok');
+    if (!email) { showAlert('forgot-err', 'Please enter your email address.'); return; }
+    setLoading('forgot-btn', true);
+    sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/login.html' }).then(function(res) {
+      setLoading('forgot-btn', false, 'Send reset link');
+      if (res.error) { showAlert('forgot-err', res.error.message); return; }
+      document.getElementById('form-section').style.display = 'none';
+      showAlert('forgot-ok', '📬 Reset link sent to ' + email + '. Check your inbox (and spam folder).', 'success');
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doForgot();
+  });
+</script>
+</body>
+</html>
