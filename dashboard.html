@@ -23,7 +23,7 @@
       <span class="brand-name" style="font-size:18px">MyApp</span>
     </a>
     <div class="topbar-right">
-      <div class="topbar-user">
+      <div class="topbar-user" onclick="openModal()" title="Edit profile">
         <div class="user-avatar" id="user-avatar">?</div>
         <div class="user-info">
           <div class="user-name" id="topbar-name">Loading...</div>
@@ -53,34 +53,22 @@
     <!-- STATS -->
     <div class="stats-grid">
       <div class="stat-card fade-up fade-up-1">
-        <div class="stat-top">
-          <span class="stat-label">Days Active</span>
-          <span class="stat-icon">📅</span>
-        </div>
+        <div class="stat-top"><span class="stat-label">Days Active</span><span class="stat-icon">📅</span></div>
         <div class="stat-value font-display" id="stat-days">—</div>
         <div class="stat-foot">Since you joined</div>
       </div>
       <div class="stat-card fade-up fade-up-2">
-        <div class="stat-top">
-          <span class="stat-label">Tasks Done</span>
-          <span class="stat-icon">✅</span>
-        </div>
+        <div class="stat-top"><span class="stat-label">Tasks Done</span><span class="stat-icon">✅</span></div>
         <div class="stat-value font-display">12</div>
         <div class="stat-foot">This month</div>
       </div>
       <div class="stat-card fade-up fade-up-3">
-        <div class="stat-top">
-          <span class="stat-label">Messages</span>
-          <span class="stat-icon">💬</span>
-        </div>
+        <div class="stat-top"><span class="stat-label">Messages</span><span class="stat-icon">💬</span></div>
         <div class="stat-value font-display">3</div>
         <div class="stat-foot">Unread</div>
       </div>
       <div class="stat-card fade-up fade-up-4">
-        <div class="stat-top">
-          <span class="stat-label">Uptime</span>
-          <span class="stat-icon">⚡</span>
-        </div>
+        <div class="stat-top"><span class="stat-label">Uptime</span><span class="stat-icon">⚡</span></div>
         <div class="stat-value font-display">99%</div>
         <div class="stat-foot">Last 30 days</div>
       </div>
@@ -98,50 +86,39 @@
         <div class="activity-list">
           <div class="activity-item">
             <div class="activity-dot dot-green"></div>
-            <div class="activity-body">
-              <div class="activity-text">Account created successfully</div>
-              <div class="activity-time">Just now</div>
-            </div>
+            <div class="activity-body"><div class="activity-text">Account created successfully</div><div class="activity-time">Just now</div></div>
           </div>
           <div class="activity-item">
             <div class="activity-dot dot-yellow"></div>
-            <div class="activity-body">
-              <div class="activity-text">Email verification sent</div>
-              <div class="activity-time">1 min ago</div>
-            </div>
+            <div class="activity-body"><div class="activity-text">Email verification sent</div><div class="activity-time">1 min ago</div></div>
           </div>
           <div class="activity-item">
             <div class="activity-dot dot-purple"></div>
-            <div class="activity-body">
-              <div class="activity-text">Profile setup complete</div>
-              <div class="activity-time">2 min ago</div>
-            </div>
+            <div class="activity-body"><div class="activity-text">Profile setup complete</div><div class="activity-time">2 min ago</div></div>
           </div>
           <div class="activity-item">
             <div class="activity-dot dot-green"></div>
-            <div class="activity-body">
-              <div class="activity-text">Dashboard loaded</div>
-              <div class="activity-time">Now</div>
-            </div>
+            <div class="activity-body"><div class="activity-text">Dashboard loaded</div><div class="activity-time">Now</div></div>
           </div>
           <div class="activity-item">
             <div class="activity-dot dot-yellow"></div>
-            <div class="activity-body">
-              <div class="activity-text">Session started</div>
-              <div class="activity-time">Now</div>
-            </div>
+            <div class="activity-body"><div class="activity-text">Session started</div><div class="activity-time">Now</div></div>
           </div>
         </div>
       </div>
 
-      <!-- PROFILE -->
+      <!-- PROFILE CARD -->
       <div class="dash-card fade-up fade-up-3">
         <div class="card-header">
           <h2 class="card-title font-display">Your Profile</h2>
+          <button class="edit-btn" onclick="openModal()">✏️ Edit</button>
         </div>
         <div class="profile-block">
           <div class="profile-avatar-wrap">
-            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div class="profile-avatar" id="profile-avatar">
+              <img id="profile-avatar-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"/>
+              <span id="profile-avatar-initial">?</span>
+            </div>
             <div class="profile-online"></div>
           </div>
           <div class="profile-details">
@@ -150,6 +127,10 @@
           </div>
         </div>
         <div class="profile-meta">
+          <div class="meta-row">
+            <span class="meta-key">Phone</span>
+            <span class="meta-val" id="meta-phone">—</span>
+          </div>
           <div class="meta-row">
             <span class="meta-key">Provider</span>
             <span class="meta-val" id="meta-provider">email</span>
@@ -170,45 +151,401 @@
       </div>
 
     </div>
-
   </div>
 </main>
 
-<script src="auth.js"></script>
+<!-- ══════════════════════════════════════
+     EDIT PROFILE MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+
+    <div class="modal-header">
+      <h2 class="modal-title font-display">Edit Profile</h2>
+      <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow='';">✕</button>
+    </div>
+
+    <!-- TABS -->
+    <div class="modal-tabs">
+      <button class="tab-btn tab-active" onclick="switchTab('info', this)">Info</button>
+      <button class="tab-btn" onclick="switchTab('password', this)">Password</button>
+    </div>
+
+    <!-- TAB: INFO -->
+    <div class="tab-content" id="tab-info">
+
+      <!-- AVATAR UPLOAD -->
+      <div class="avatar-upload-section">
+        <div class="avatar-upload-wrap" onclick="document.getElementById('avatar-file').click()">
+          <div class="avatar-upload-preview" id="avatar-preview">
+            <img id="avatar-preview-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"/>
+            <span id="avatar-preview-initial">?</span>
+          </div>
+          <div class="avatar-upload-overlay">
+            <span>📷</span>
+          </div>
+        </div>
+        <div class="avatar-upload-text">
+          <div class="avatar-upload-title">Profile Photo</div>
+          <div class="avatar-upload-hint">Tap to upload · JPG, PNG, GIF up to 2MB</div>
+        </div>
+        <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="previewAvatar(event)"/>
+      </div>
+
+      <div class="alert" id="info-err"></div>
+      <div class="alert" id="info-ok"></div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" id="edit-name" placeholder="Your full name"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" id="edit-phone" placeholder="+1 234 567 8900"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="edit-email" placeholder="you@example.com"/>
+        <div class="field-hint">Changing email will require re-confirmation.</div>
+      </div>
+
+      <button class="btn btn-primary" id="save-info-btn" onclick="saveInfo()">Save Changes</button>
+
+    </div>
+
+    <!-- TAB: PASSWORD -->
+    <div class="tab-content" id="tab-password" style="display:none">
+
+      <div class="alert" id="pw-err"></div>
+      <div class="alert" id="pw-ok"></div>
+
+      <div class="pw-notice">
+        <span class="pw-notice-icon">🔒</span>
+        <span>Choose a strong password with at least 6 characters.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">New Password</label>
+        <div class="input-wrap">
+          <input class="form-input" type="password" id="new-password" placeholder="New password"/>
+          <button class="toggle-pw" onclick="togglePw('new-password', this)" type="button">👁</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Confirm New Password</label>
+        <div class="input-wrap">
+          <input class="form-input" type="password" id="confirm-password" placeholder="Confirm password"/>
+          <button class="toggle-pw" onclick="togglePw('confirm-password', this)" type="button">👁</button>
+        </div>
+      </div>
+
+      <div class="pw-strength" id="pw-strength" style="display:none">
+        <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-strength-fill"></div></div>
+        <span class="pw-strength-label" id="pw-strength-label">Weak</span>
+      </div>
+
+      <button class="btn btn-primary" id="save-pw-btn" onclick="savePassword()">Update Password</button>
+
+    </div>
+
+  </div>
+</div>
+
 <script>
-  sbClient.auth.getSession().then(function(res) {
-    if (!res.data || !res.data.session) {
-      window.location.href = 'login.html';
+// ── SUPABASE INIT (self-contained, no auth.js needed) ──
+var SB_URL = 'https://elwgccesbvurbzaugsqz.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsd2djY2VzYnZ1cmJ6YXVnc3F6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MjkyMDIsImV4cCI6MjA4OTEwNTIwMn0.UqUS55OcAfFIwFjJvE03tFcv1ypabHs7pKRpy5bwNXk';
+var sbClient = window.supabase.createClient(SB_URL, SB_KEY);
+
+function getUserName(user) {
+  var meta = user.user_metadata || {};
+  return meta.full_name || meta.name || user.email.split('@')[0];
+}
+function showAlert(id, msg, type) {
+  if (!type) type = 'error';
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'alert alert-' + type + ' show';
+}
+function clearAlert(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'alert';
+  el.textContent = '';
+}
+function setLoading(btnId, loading, origText) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  if (loading) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  else { btn.disabled = false; btn.textContent = origText; }
+}
+
+var currentUser = null;
+var newAvatarFile = null;
+
+// ── INIT ──────────────────────────────
+sbClient.auth.getSession().then(function(res) {
+  if (!res.data || !res.data.session) { window.location.href = 'login.html'; return; }
+  currentUser = res.data.session.user;
+  loadDashboard(currentUser);
+});
+
+function loadDashboard(user) {
+  var name = getUserName(user);
+  var meta = user.user_metadata || {};
+  var initial = name[0].toUpperCase();
+  var avatarUrl = meta.avatar_url || '';
+  var phone = meta.phone_number || '—';
+
+  // Topbar
+  document.getElementById('topbar-name').textContent = name;
+  document.getElementById('topbar-email').textContent = user.email;
+  setAvatarEl('user-avatar', initial, avatarUrl, true);
+
+  // Welcome
+  document.getElementById('welcome-name').textContent = name.split(' ')[0];
+
+  // Profile card
+  setAvatarEl('profile-avatar', initial, avatarUrl, false);
+  document.getElementById('profile-avatar-initial').textContent = initial;
+  document.getElementById('profile-name').textContent = name;
+  document.getElementById('profile-email').textContent = user.email;
+  document.getElementById('meta-phone').textContent = phone;
+
+  var provider = (user.app_metadata && user.app_metadata.provider) ? user.app_metadata.provider : 'email';
+  document.getElementById('meta-provider').textContent = provider;
+
+  if (user.created_at) {
+    var d = new Date(user.created_at);
+    document.getElementById('meta-joined').textContent = d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+    document.getElementById('stat-days').textContent = Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+
+  var now = new Date();
+  document.getElementById('welcome-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+}
+
+function setAvatarEl(wrapperId, initial, avatarUrl, isTopbar) {
+  var wrap = document.getElementById(wrapperId);
+  if (!wrap) return;
+  if (isTopbar) {
+    if (avatarUrl) {
+      wrap.style.background = 'none';
+      wrap.innerHTML = '<img src="' + avatarUrl + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.style.display=\'none\'">';
+    } else {
+      wrap.textContent = initial;
+      wrap.style.background = '';
+    }
+  } else {
+    var img = document.getElementById('profile-avatar-img');
+    var ini = document.getElementById('profile-avatar-initial');
+    if (avatarUrl) {
+      img.src = avatarUrl;
+      img.style.display = 'block';
+      if (ini) ini.style.display = 'none';
+    } else {
+      img.style.display = 'none';
+      if (ini) { ini.style.display = 'block'; ini.textContent = initial; }
+    }
+  }
+}
+
+// ── MODAL ─────────────────────────────
+function openModal() {
+  var meta = currentUser.user_metadata || {};
+  var name = getUserName(currentUser);
+  var avatarUrl = meta.avatar_url || '';
+
+  document.getElementById('edit-name').value = name;
+  document.getElementById('edit-phone').value = meta.phone_number || '';
+  document.getElementById('edit-email').value = currentUser.email;
+
+  // Preview avatar
+  var previewImg = document.getElementById('avatar-preview-img');
+  var previewIni = document.getElementById('avatar-preview-initial');
+  if (avatarUrl) {
+    previewImg.src = avatarUrl;
+    previewImg.style.display = 'block';
+    previewIni.style.display = 'none';
+  } else {
+    previewImg.style.display = 'none';
+    previewIni.style.display = 'block';
+    previewIni.textContent = name[0].toUpperCase();
+  }
+
+  clearAllAlerts();
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.type === 'click' && e.target !== document.getElementById('modal-overlay')) return;
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  newAvatarFile = null;
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('tab-active'); });
+  btn.classList.add('tab-active');
+  document.getElementById('tab-info').style.display = tab === 'info' ? 'block' : 'none';
+  document.getElementById('tab-password').style.display = tab === 'password' ? 'block' : 'none';
+  clearAllAlerts();
+}
+
+function clearAllAlerts() {
+  ['info-err','info-ok','pw-err','pw-ok'].forEach(function(id) { clearAlert(id); });
+}
+
+// ── AVATAR PREVIEW ────────────────────
+function previewAvatar(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showAlert('info-err', 'Image must be under 2MB.'); return; }
+  newAvatarFile = file;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    var img = document.getElementById('avatar-preview-img');
+    var ini = document.getElementById('avatar-preview-initial');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    ini.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── SAVE INFO ─────────────────────────
+function saveInfo() {
+  clearAlert('info-err');
+  clearAlert('info-ok');
+  var name = document.getElementById('edit-name').value.trim();
+  var phone = document.getElementById('edit-phone').value.trim();
+  var email = document.getElementById('edit-email').value.trim();
+
+  if (!name) { showAlert('info-err', 'Name cannot be empty.'); return; }
+
+  setLoading('save-info-btn', true);
+
+  // If there's a new avatar, upload it first
+  if (newAvatarFile) {
+    uploadAvatar(newAvatarFile, function(avatarUrl, uploadErr) {
+      if (uploadErr) {
+        setLoading('save-info-btn', false, 'Save Changes');
+        showAlert('info-err', 'Photo upload failed: ' + uploadErr);
+        return;
+      }
+      updateUserInfo(name, phone, email, avatarUrl);
+    });
+  } else {
+    var existingAvatar = (currentUser.user_metadata && currentUser.user_metadata.avatar_url) ? currentUser.user_metadata.avatar_url : '';
+    updateUserInfo(name, phone, email, existingAvatar);
+  }
+}
+
+function uploadAvatar(file, callback) {
+  var ext = file.name.split('.').pop();
+  var path = 'avatars/' + currentUser.id + '.' + ext;
+
+  sbClient.storage.from('profiles').upload(path, file, { upsert: true }).then(function(res) {
+    if (res.error) {
+      // Storage bucket may not exist — save without avatar
+      callback('', res.error.message);
       return;
     }
-    loadDashboard(res.data.session.user);
+    var urlRes = sbClient.storage.from('profiles').getPublicUrl(path);
+    callback(urlRes.data.publicUrl, null);
   });
+}
 
-  function loadDashboard(user) {
-    var name = getUserName(user);
-    var initial = name[0].toUpperCase();
-
-    document.getElementById('topbar-name').textContent = name;
-    document.getElementById('topbar-email').textContent = user.email;
-    document.getElementById('user-avatar').textContent = initial;
-    document.getElementById('welcome-name').textContent = name.split(' ')[0];
-    document.getElementById('profile-avatar').textContent = initial;
-    document.getElementById('profile-name').textContent = name;
-    document.getElementById('profile-email').textContent = user.email;
-
-    var provider = (user.app_metadata && user.app_metadata.provider) ? user.app_metadata.provider : 'email';
-    document.getElementById('meta-provider').textContent = provider;
-
-    if (user.created_at) {
-      var d = new Date(user.created_at);
-      document.getElementById('meta-joined').textContent = d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
-      var days = Math.floor((Date.now() - d.getTime()) / 86400000);
-      document.getElementById('stat-days').textContent = days;
+function updateUserInfo(name, phone, email, avatarUrl) {
+  var updates = {
+    data: {
+      full_name: name,
+      phone_number: phone,
+      avatar_url: avatarUrl
     }
+  };
 
-    var now = new Date();
-    document.getElementById('welcome-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  // Update email if changed
+  if (email !== currentUser.email) {
+    updates.email = email;
   }
+
+  sbClient.auth.updateUser(updates).then(function(res) {
+    setLoading('save-info-btn', false, 'Save Changes');
+    if (res.error) { showAlert('info-err', res.error.message); return; }
+    currentUser = res.data.user;
+    newAvatarFile = null;
+    loadDashboard(currentUser);
+    showAlert('info-ok', '✅ Profile updated successfully!', 'success');
+  });
+}
+
+// ── PASSWORD STRENGTH ─────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  var pwInput = document.getElementById('new-password');
+  if (pwInput) {
+    pwInput.addEventListener('input', function() {
+      var val = pwInput.value;
+      var strengthEl = document.getElementById('pw-strength');
+      var fillEl = document.getElementById('pw-strength-fill');
+      var labelEl = document.getElementById('pw-strength-label');
+      if (!val) { strengthEl.style.display = 'none'; return; }
+      strengthEl.style.display = 'flex';
+      var score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      var pct = (score / 5) * 100;
+      fillEl.style.width = pct + '%';
+      if (score <= 1) { fillEl.style.background = 'var(--danger)'; labelEl.textContent = 'Weak'; }
+      else if (score <= 3) { fillEl.style.background = 'var(--accent)'; labelEl.textContent = 'Medium'; }
+      else { fillEl.style.background = 'var(--success)'; labelEl.textContent = 'Strong'; }
+    });
+  }
+});
+
+function togglePw(inputId, btn) {
+  var input = document.getElementById(inputId);
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.textContent = '👁'; }
+}
+
+// ── SAVE PASSWORD ─────────────────────
+function savePassword() {
+  clearAlert('pw-err');
+  clearAlert('pw-ok');
+  var newPw = document.getElementById('new-password').value;
+  var confirmPw = document.getElementById('confirm-password').value;
+
+  if (!newPw) { showAlert('pw-err', 'Please enter a new password.'); return; }
+  if (newPw.length < 6) { showAlert('pw-err', 'Password must be at least 6 characters.'); return; }
+  if (newPw !== confirmPw) { showAlert('pw-err', 'Passwords do not match.'); return; }
+
+  setLoading('save-pw-btn', true);
+  sbClient.auth.updateUser({ password: newPw }).then(function(res) {
+    setLoading('save-pw-btn', false, 'Update Password');
+    if (res.error) { showAlert('pw-err', res.error.message); return; }
+    document.getElementById('new-password').value = '';
+    document.getElementById('confirm-password').value = '';
+    document.getElementById('pw-strength').style.display = 'none';
+    showAlert('pw-ok', '✅ Password updated successfully!', 'success');
+  });
+}
+
+// Close modal on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
 </script>
 </body>
 </html>
